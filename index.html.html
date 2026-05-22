@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>LOGYX Hub — Felliane Almeida Fotografia</title>
+  
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css">
+
+  <style>
+    :root {
+      --bg-main: #0a0a0c;
+      --bg-surface: #121214;
+      --bg-card: #1c1c1f;
+      --accent-gold: #D4AF37; /* Dourado elegante para fotografia */
+      --accent-gold-light: rgba(212, 175, 55, 0.15);
+      --accent-green: #00E5A0; /* Mantido para WhatsApp/Sucesso */
+      --text-main: #F4F4F5;
+      --text-muted: #A1A1AA;
+      --border-color: rgba(255, 255, 255, 0.08);
+      --radius-lg: 16px;
+      --radius-md: 8px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Outfit', sans-serif;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      padding: 2rem 1rem;
+      display: flex;
+      justify-content: center;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 800px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-lg);
+      padding: 2rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+    }
+
+    /* Header & Hero */
+    .hero-header {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 2rem;
+      border-bottom: 1px solid var(--border-color);
+      padding-bottom: 1.5rem;
+    }
+
+    .brand-icon {
+      width: 50px;
+      height: 50px;
+      border-radius: var(--radius-md);
+      background: var(--accent-gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid rgba(212, 175, 55, 0.3);
+    }
+
+    .brand-icon i {
+      font-size: 26px;
+      color: var(--accent-gold);
+    }
+
+    .hero-title h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 2.5rem;
+      letter-spacing: 1.5px;
+      line-height: 1;
+      background: linear-gradient(45deg, var(--text-main), var(--accent-gold));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero-title p {
+      font-size: 13px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    /* Navegação por Abas */
+    .tabs-nav {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 2rem;
+    }
+
+    .tab-btn {
+      padding: 10px 18px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      font-size: 14px;
+      font-weight: 500;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--accent-gold);
+      color: var(--text-main);
+    }
+
+    .tab-btn.active {
+      background: var(--accent-gold);
+      color: var(--bg-main);
+      border-color: var(--accent-gold);
+      font-weight: 600;
+      box-shadow: 0 4px 14px rgba(212, 175, 55, 0.3);
+    }
+
+    /* Painéis de Conteúdo */
+    .panel {
+      display: none;
+      animation: fadeIn 0.4s ease forwards;
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel-desc {
+      font-size: 14px;
+      color: var(--text-muted);
+      margin-bottom: 1.5rem;
+      line-height: 1.5;
+    }
+
+    /* Catálogo Digital (Portfólio) */
+    .cat-pills {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 1.5rem;
+    }
+
+    .cat-pill {
+      padding: 6px 14px;
+      border-radius: 99px;
+      border: 1px solid var(--border-color);
+      font-size: 13px;
+      cursor: pointer;
+      background: var(--bg-card);
+      color: var(--text-muted);
+      transition: all 0.15s;
+    }
+
+    .cat-pill.sel, .cat-pill:hover {
+      background: var(--accent-gold-light);
+      color: var(--accent-gold);
+      border-color: var(--accent-gold);
+    }
+
+    .prod-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .prod-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .prod-card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-gold);
+    }
+
+    .prod-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+      background: rgba(255,255,255,0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 12px;
+    }
+
+    .prod-icon i {
+      font-size: 18px;
+      color: var(--accent-gold);
+    }
+
+    .prod-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      line-height: 1.4;
+      height: 40px;
+      overflow: hidden;
+    }
+
+    .prod-price {
+      font-size: 14px;
+      color: var(--accent-gold);
+      font-weight: 500;
+      margin-top: 8px;
+    }
+
+    /* Modal de Detalhes do Produto */
+    .prod-modal {
+      margin-top: 1.5rem;
+      background: var(--bg-card);
+      border: 1px solid var(--accent-gold);
+      border-radius: var(--radius-md);
+      padding: 20px;
+    }
+
+    /* WhatsApp Bot Simulador */
+    .chat-wrap {
+      background: #0e1524;
+      border-radius: var(--radius-lg);
+      padding: 20px;
+      height: 350px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      border: 1px solid var(--border-color);
+    }
+
+    .msg {
+      max-width: 80%;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .msg.bot { align-self: flex-start; }
+    .msg.user { align-self: flex-end; }
+
+    .bubble {
+      padding: 10px 14px;
+      border-radius: 14px;
+      font-size: 13px;
+      line-height: 1.5;
+    }
+
+    .msg.bot .bubble {
+      background: var(--bg-card);
+      color: var(--text-main);
+      border-bottom-left-radius: 3px;
+      border: 1px solid var(--border-color);
+    }
+
+    .msg.user .bubble {
+      background: #005c4b;
+      color: #fff;
+      border-bottom-right-radius: 3px;
+    }
+
+    .msg-label {
+      font-size: 11px;
+      color: var(--text-muted);
+      padding-left: 4px;
+    }
+
+    .msg.user .msg-label {
+      text-align: right;
+      padding-right: 4px;
+    }
+
+    .chat-input-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 12px;
+    }
+
+    .chat-input-row input {
+      flex: 1;
+      border: 1px solid var(--border-color);
+      border-radius: 99px;
+      padding: 12px 18px;
+      font-size: 13px;
+      background: var(--bg-card);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .chat-input-row input:focus {
+      border-color: var(--accent-gold);
+    }
+
+    .chat-input-row button {
+      padding: 0 22px;
+      border-radius: 99px;
+      border: none;
+      background: var(--accent-green);
+      color: #000;
+      font-size: 13px;
+      cursor: pointer;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* Google Meu Negócio & Avaliações */
+    .before-after {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      margin-bottom: 1.5rem;
+    }
+
+    @media (max-width: 600px) {
+      .before-after { grid-template-columns: 1fr; }
+    }
+
+    .ba-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border-color);
+      padding: 18px;
+    }
+
+    .ba-card.after {
+      border-color: var(--accent-green);
+      position: relative;
+    }
+
+    .badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 11px;
+      font-weight: 600;
+      margin-top: 12px;
+      text-transform: uppercase;
+    }
+
+    .badge-red { background: rgba(239, 83, 80, 0.1); color: #ef5350; }
+    .badge-green { background: rgba(0, 229, 160, 0.1); color: var(--accent-green); }
+
+    .stat-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-bottom: 1.5rem;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border-radius: var(--radius-md);
+      padding: 16px;
+      text-align: center;
+      border: 1px solid var(--border-color);
+    }
+
+    .stat-val {
+      font-size: 24px;
+      font-weight: 700;
+      color: var(--accent-gold);
+    }
+
+    .stat-lbl {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .star-btn {
+      font-size: 26px;
+      cursor: pointer;
+      color: #3a4454;
+      transition: color 0.1s;
+    }
+
+    .star-btn.lit { color: #FFB300; }
+
+    /* Animações */
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Footer Branding LOGYX */
+    .logyx-footer {
+      margin-top: 3rem;
+      border-top: 1px solid var(--border-color);
+      padding-top: 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .logyx-logo {
+      font-weight: 700;
+      letter-spacing: 1px;
+      color: var(--accent-gold);
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  
+  <header class="hero-header">
+    <div class="brand-icon">
+      <i class="ti ti-camera" aria-hidden="true"></i>
+    </div>
+    <div class="hero-title">
+      <h1>Felliane Almeida Fotografia</h1>
+      <p>Ecossistema de Gestão e Captação — Desenvolvido por LOGYX Automação</p>
+    </div>
+  </header>
+
+  <nav class="tabs-nav">
+    <button class="tab-btn active" onclick="switchTab('catalogo', this)">
+      <i class="ti ti-photo" aria-hidden="true"></i> Portfólio Digital
+    </button>
+    <button class="tab-btn" onclick="switchTab('bot', this)">
+      <i class="ti ti-brand-whatsapp" aria-hidden="true"></i> Recepcionista Virtual
+    </button>
+    <button class="tab-btn" onclick="switchTab('gmb', this)">
+      <i class="ti ti-map-pin" aria-hidden="true"></i> Domínio Local (Google)
+    </button>
+    <button class="tab-btn" onclick="switchTab('reviews', this)">
+      <i class="ti ti-heart-handshake" aria-hidden="true"></i> Indicação Automática
+    </button>
+  </nav>
+
+  <section id="tab-catalogo" class="panel active">
+    <p class="panel-desc">Seus pacotes fotográficos organizados em uma vitrine elegante. Chega de enviar PDFs pesados; o cliente escolhe o pacote e a data diretamente no seu link.</p>
+    <div class="cat-pills">
+      <span class="cat-pill sel" onclick="filterCat('Todos',this)">Todos os Ensaios</span>
+      <span class="cat-pill" onclick="filterCat('Gestante',this)">Gestante</span>
+      <span class="cat-pill" onclick="filterCat('Batizado',this)">Batizado</span>
+      <span class="cat-pill" onclick="filterCat('Família',this)">Família e 1 Ano</span>
+    </div>
+    <div class="prod-grid" id="prod-grid"></div>
+    
+    <div id="prod-modal" class="prod-modal" style="display:none;">
+      <div style="display:flex; justify-content:space-between; align-items:flex-start;">
+        <div>
+          <h3 id="modal-name" style="font-size:16px; font-weight:600; color:var(--text-main);"></h3>
+          <p id="modal-cat" style="font-size:12px; color:var(--text-muted); margin-top:2px;"></p>
+        </div>
+        <button onclick="document.getElementById('prod-modal').style.display='none'" style="background:none; border:none; color:var(--text-muted); cursor:pointer; font-size:20px;">
+          <i class="ti ti-x" aria-hidden="true"></i>
+        </button>
+      </div>
+      <p id="modal-price" style="font-size:18px; font-weight:700; color:var(--accent-gold); margin: 12px 0 6px;"></p>
+      <p id="modal-desc" style="font-size:13px; color:var(--text-muted); line-height:1.4; margin-bottom:16px;"></p>
+      <button style="width:100%; background:var(--accent-gold); color:var(--bg-main); border:none; padding:12px; border-radius:var(--radius-md); font-weight:600; cursor:pointer; display:flex; align-items:center; justify-content:center; gap:8px;">
+        <i class="ti ti-calendar-event" aria-hidden="true"></i> Solicitar Agendamento
+      </button>
+    </div>
+  </section>
+
+  <section id="tab-bot" class="panel">
+    <p class="panel-desc">Sua recepcionista trabalhando 24h. Captação de novos clientes e envio de orçamentos de forma automática, liberando seu tempo para fotografar.</p>
+    <div class="chat-wrap" id="chat-wrap"></div>
+    <div class="chat-input-row">
+      <input id="chat-inp" type="text" placeholder="Escreva uma mensagem ou use os gatilhos..." onkeydown="if(event.key==='Enter')sendChat()"/>
+      <button onclick="sendChat()"><i class="ti ti-send" aria-hidden="true"></i> Enviar</button>
+    </div>
+    <p style="font-size:12px; color:var(--text-muted); margin-top:10px; display:flex; gap:6px; flex-wrap:wrap;">
+      <span style="color:var(--accent-gold)">Gatilhos de teste:</span> 
+      <code style="background:rgba(255,255,255,0.05); padding:2px 6px; border-radius:4px; cursor:pointer;" onclick="setInpAndSend('oi')">oi</code>
+      <code style="background:rgba(255,255,255,0.05); padding:2px 6px; border-radius:4px; cursor:pointer;" onclick="setInpAndSend('ensaio gestante')">ensaio gestante</code>
+      <code style="background:rgba(255,255,255,0.05); padding:2px 6px; border-radius:4px; cursor:pointer;" onclick="setInpAndSend('cobertura de batizado')">cobertura de batizado</code>
+    </p>
+  </section>
+
+  <section id="tab-gmb" class="panel">
+    <p class="panel-desc">Saindo da dependência exclusiva do Instagram. Posicionamento de SEO local para captar mães pesquisando no Google pela região do Bairro NS de Fátima.</p>
+    <div class="before-after">
+      <div class="ba-card">
+        <h3 style="font-size:14px; color:var(--text-muted); font-weight:600;">PERFIL INVISÍVEL (ANTES)</h3>
+        <p style="font-size:18px; font-weight:600; margin-top:8px;">Felliane Almeida</p>
+        <p style="font-size:13px; color:var(--text-muted);">Fotógrafa Autônoma</p>
+        <div style="margin-top:12px; font-size:13px; display:flex; flex-direction:column; gap:6px; color:var(--text-muted);">
+          <span><i class="ti ti-search-off" aria-hidden="true"></i> Não aparece no Google Maps</span>
+          <span><i class="ti ti-calendar-off" aria-hidden="true"></i> Agendamentos apenas manuais</span>
+          <span><i class="ti ti-users" aria-hidden="true"></i> Depende do boca a boca</span>
+        </div>
+        <span class="badge badge-red">Foco apenas no Instagram</span>
+      </div>
+      <div class="ba-card after">
+        <h3 style="font-size:14px; color:var(--accent-green); font-weight:600;">PRESENÇA DOMINANTE (DEPOIS)</h3>
+        <p style="font-size:18px; font-weight:600; margin-top:8px;">Felliane Almeida — Fotografia de Família</p>
+        <p style="font-size:13px; color:var(--accent-gold);">Estúdio Fotográfico · Q 36 Bairro NS Fátima</p>
+        <div style="margin-top:12px; font-size:13px; display:flex; flex-direction:column; gap:6px;">
+          <span><i class="ti ti-star-filled" style="color:#FFB300" aria-hidden="true"></i> <strong>5.0</strong> (100+ avaliações locais)</span>
+          <span><i class="ti ti-calendar-check" style="color:var(--accent-green)" aria-hidden="true"></i> Portfólio e Agendamento Integrados</span>
+          <span><i class="ti ti-search" style="color:var(--accent-gold)" aria-hidden="true"></i> Topo nas buscas por "Ensaio Gestante"</span>
+        </div>
+        <span class="badge badge-green">Máquina de Atração Local</span>
+      </div>
+    </div>
+  </section>
+
+  <section id="tab-reviews" class="panel">
+    <p class="panel-desc">Aumente o LTV (Lifetime Value) dos seus clientes. Sistema automatizado dispara mensagens pós-ensaio solicitando avaliações e gerando novas indicações.</p>
+    
+    <div class="stat-grid">
+      <div class="stat-card"><div class="stat-val" id="rev-count">30</div><div class="stat-lbl">Avaliações Atuais</div></div>
+      <div class="stat-card"><div class="stat-val" style="color:var(--accent-green)">100+</div><div class="stat-lbl">Projeção LOGYX</div></div>
+      <div class="stat-card"><div class="stat-val">5.0</div><div class="stat-lbl">Nota Mantida</div></div>
+    </div>
+
+    <div style="background:var(--bg-card); border:1px solid var(--border-color); padding:20px; border-radius:var(--radius-md);">
+      <h3 style="font-size:15px; font-weight:600; margin-bottom:12px;">Simulador de Funil: Entrega das Fotos</h3>
+      <p style="font-size:13px; color:var(--text-muted); margin-bottom:12px;">Após entregar o álbum da cliente, teste o que o robô fará pedindo a nota do serviço:</p>
+      
+      <div style="display:flex; gap:6px; margin-bottom:16px;" id="stars-row">
+        <span class="star-btn" data-v="1" onclick="rateIt(1)">★</span>
+        <span class="star-btn" data-v="2" onclick="rateIt(2)">★</span>
+        <span class="star-btn" data-v="3" onclick="rateIt(3)">★</span>
+        <span class="star-btn" data-v="4" onclick="rateIt(4)">★</span>
+        <span class="star-btn" data-v="5" onclick="rateIt(5)">★</span>
+      </div>
+
+      <div id="review-response" style="display:none; padding:14px; background:rgba(255,255,255,0.03); border-left:3px solid var(--accent-gold); border-radius:0 var(--radius-md) var(--radius-md) 0; font-size:13px; line-height:1.5;"></div>
+    </div>
+  </section>
+
+  <footer class="logyx-footer">
+    <div>Proposta exclusiva para <span style="color:var(--text-main); font-weight:500;">Felliane Almeida Fotografia</span></div>
+    <div class="logyx-logo">LOGYX AUTOMAÇÃO</div>
+  </footer>
+
+</div>
+
+<script>
+// Dados do Catálogo (Portfólio)
+var products=[
+  {name:"Ensaio Gestante Luz",cat:"Gestante",price:"Sob Consulta",icon:"ti-camera-heart",desc:"Sessão externa de 2h, troca de 3 figurinos e entrega de 30 fotos em alta resolução editadas com nossa coloração exclusiva."},
+  {name:"Cobertura de Batizado",cat:"Batizado",price:"Sob Consulta",icon:"ti-building-church",desc:"Cobertura completa da cerimônia na igreja e mini-ensaio familiar logo após. Memórias eternizadas com sensibilidade."},
+  {name:"Acompanhamento 1 Ano",cat:"Família",price:"Pacotes Anuais",icon:"ti-cake",desc:"Quatro mini-ensaios (3, 6, 9 e 12 meses) para registrar as fases de crescimento do seu bebê."},
+  {name:"Ensaio Família Premium",cat:"Família",price:"Sob Consulta",icon:"ti-users",desc:"Um momento de conexão e amor. Ensaio lifestyle ou externo para guardar a essência da sua família."}
+];
+
+function renderProds(filter){
+  var g=document.getElementById('prod-grid');
+  g.innerHTML='';
+  products.filter(function(p){return filter==='Todos'||p.cat===filter;}).forEach(function(p){
+    var d=document.createElement('div');
+    d.className='prod-card';
+    d.innerHTML='<div class="prod-icon"><i class="ti '+p.icon+'" aria-hidden="true"></i></div><p class="prod-name">'+p.name+'</p><p class="prod-price">'+p.price+'</p><span class="badge" style="background:rgba(255,255,255,0.04); color:var(--text-muted); padding:2px 6px; font-size:10px; margin-top:6px;">'+p.cat+'</span>';
+    d.onclick=function(){showModal(p);};
+    g.appendChild(d);
+  });
+}
+
+function showModal(p){
+  document.getElementById('modal-name').textContent=p.name;
+  document.getElementById('modal-cat').textContent=p.cat;
+  document.getElementById('modal-price').textContent=p.price;
+  document.getElementById('modal-desc').textContent=p.desc;
+  document.getElementById('prod-modal').style.display='block';
+}
+
+function filterCat(cat,el){
+  document.querySelectorAll('.cat-pill').forEach(function(c){c.classList.remove('sel');});
+  el.classList.add('sel');
+  renderProds(cat);
+  document.getElementById('prod-modal').style.display='none';
+}
+
+renderProds('Todos');
+
+// Lógica de Abas
+function switchTab(id, btn){
+  document.querySelectorAll('.panel').forEach(function(p){p.classList.remove('active');});
+  document.querySelectorAll('.tab-btn').forEach(function(b){b.classList.remove('active');});
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  if(id==='bot') initChat();
+}
+
+// Simulador WhatsApp Bot
+var botResponses={
+  'oi':['Olá! Seja muito bem-vinda ao estúdio Felliane Almeida Fotografia ✨📸','É uma honra poder eternizar sua história. Como posso ajudar hoje?\n\n1️⃣ Orçamentos de Ensaios\n2️⃣ Consultar Agenda Disponível\n3️⃣ Falar sobre meu evento'],
+  'ensaio gestante':['Ah, que momento mágico da vida! 🤰✨','Nossos ensaios de gestante são focados na conexão da mãe com o bebê, com figurinos inclusos e luz natural.','Vou te enviar nosso link de portfólio digital, lá você pode ver os pacotes e já pré-agendar sua data!'],
+  'cobertura de batizado':['O batismo é uma celebração de luz! 🕊️','Trabalhamos com discrição e sensibilidade durante a cerimônia. O pacote inclui a cobertura na igreja e fotos da família.','Deseja verificar se a data do seu batizado está livre na nossa agenda?'],
+  'default':['Entendi! Vou repassar sua mensagem para a Felliane e ela te responde logo após o ensaio de hoje!','Se preferir, digite "orçamento" para ver nossos pacotes principais.']
+};
+
+var chatInitialized=false;
+function initChat(){
+  if(chatInitialized) return;
+  chatInitialized=true;
+  addBotMsg('Assistente LOGYX ativada. 🤖');
+  setTimeout(function(){addBotMsg('Oi! Sou a assistente virtual da Felliane. Digite "oi" para testar como eu recebo suas clientes.');}, 600);
+}
+
+function addBotMsg(text){
+  var w=document.getElementById('chat-wrap');
+  var d=document.createElement('div'); d.className='msg bot';
+  d.innerHTML='<span class="msg-label">Assistente da Felliane</span><div class="bubble">'+text.replace(/\n/g,'<br>')+'</div>';
+  w.appendChild(d); w.scrollTop=w.scrollHeight;
+}
+
+function addUserMsg(text){
+  var w=document.getElementById('chat-wrap');
+  var d=document.createElement('div'); d.className='msg user';
+  d.innerHTML='<span class="msg-label">Cliente (Você)</span><div class="bubble">'+text+'</div>';
+  w.appendChild(d); w.scrollTop=w.scrollHeight;
+}
+
+function sendChat(){
+  var inp=document.getElementById('chat-inp');
+  var text=inp.value.trim(); if(!text)return;
+  inp.value='';
+  addUserMsg(text);
+  var key=text.toLowerCase();
+  var resp=botResponses['default'];
+  for(var k in botResponses){
+    if(key.indexOf(k)>-1){resp=botResponses[k]; break;}
+  }
+  setTimeout(function(){
+    resp.forEach(function(r,i){
+      setTimeout(function(){addBotMsg(r);}, i*600);
+    });
+  }, 600);
+}
+
+function setInpAndSend(val){
+  document.getElementById('chat-inp').value = val;
+  sendChat();
+}
+
+// Lógica de Avaliações / Indicação
+function rateIt(v){
+  document.querySelectorAll('.star-btn').forEach(function(s){
+    s.classList.toggle('lit', parseInt(s.dataset.v)<=v);
+  });
+  var r=document.getElementById('review-response');
+  r.style.display='block';
+  if(v>=4){
+    r.style.borderLeftColor = 'var(--accent-green)';
+    r.innerHTML='<strong style="color:var(--accent-green)">Disparo de Upsell e Indicação ativado:</strong><br>"Que alegria saber que amou as fotos! 🥰 Deixaria um relato no Google para ajudar outras mamães? <br><br>🎁 <strong>Surpresa:</strong> Se você nos indicar para uma amiga grávida e ela fechar, ambas ganham 5 fotos extras editadas no próximo ensaio!"';
+  } else {
+    r.style.borderLeftColor = '#ef5350';
+    r.innerHTML='<strong style="color:#ef5350">Contenção de Crise (Alerta Privado):</strong><br>"⚠️ Ops! Parece que algo não saiu como esperado. A mensagem foi enviada direto para o WhatsApp pessoal da Felliane para resolver a situação com a cliente antes que vá para a internet."';
+  }
+}
+</script>
+</body>
+</html>
